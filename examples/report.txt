@@ -1,0 +1,4 @@
+Demo deliverable: a fictional small-business workflow checklist.
+1. Verify input sources.
+2. Review the output.
+3. Request human approval before external publication.
