@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-workflow-toolkit"
+version = "0.1.0"
+description = "Local-first artifact validation and handoff gates for AI workflows"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+agentflow = "agentflow.__main__:main"
+
+[tool.setuptools]
+packages = ["agentflow"]
