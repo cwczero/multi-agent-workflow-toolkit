@@ -4,6 +4,25 @@ A small, vendor-neutral, local-first Python toolkit for verifiable file handoffs
 
 **Status:** v0.1.0 prototype. No adoption, downloads, or external integration are claimed.
 
+## 60-second demo
+
+From the repository root, run this with Python 3.10 or later. No install, API key, or network access is required after checkout.
+
+```sh
+python examples/quick_demo.py
+```
+
+Expected output:
+
+```text
+PASS: research -> build -> review -> ready
+BLOCKED: report.txt changed after review
+```
+
+The demo creates a synthetic report, validates the handoffs and required check, then changes one byte without changing the file size. The second line shows that verification rejected the edit. The demo exits successfully only if both outcomes match. It uses a temporary directory and leaves the checkout unchanged.
+
+All roles and pass statuses are simulated. A matching manifest verifies file integrity against the recorded digest, not the identity of the reviewer or permission to publish.
+
 ## Why this exists
 
 Multi-agent workflows often rely on prose messages such as “done” without a portable record of what was delivered, what checks were performed, or whether reviewed files changed. This toolkit provides a shared JSON manifest, artifact integrity checks, and explicit review gates. It can be used alongside Claude Code, ChatGPT, other assistants, or ordinary scripts that can read and write local files. It does not connect to these services or run agents itself.
